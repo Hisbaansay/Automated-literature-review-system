@@ -11,6 +11,10 @@ from rouge import Rouge
 
 # Disable Docker requirement
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
+groq_api_key = os.getenv("API_Key")
 
 os.environ["AUTOGEN_USE_DOCKER"] = "0"
 
@@ -222,7 +226,7 @@ async def run_chat():
         "config_list": [{
             "model": "llama3-70b-8192",
             "base_url": "https://api.groq.com/openai/v1",
-            "api_key": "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",
+            "api_key": groq_api_key ,
             "temperature": 0.3,
             "max_tokens": 500,
             "price": [0.1, 0.1]
